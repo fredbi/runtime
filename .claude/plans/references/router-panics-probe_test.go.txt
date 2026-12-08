@@ -1,0 +1,76 @@
+package restapi
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"testing"
+
+	"github.com/go-openapi/loads"
+	"github.com/go-openapi/runtime"
+	"github.com/go-openapi/runtime/middleware"
+	"github.com/go-openapi/runtime/middleware/untyped"
+
+	"example.com/gen/restapi/operations"
+)
+
+func catch(t *testing.T, name string, fn func()) {
+	t.Helper()
+	defer func() {
+		if r := recover(); r != nil {
+			t.Logf("%s: PANIC %v", name, r)
+		}
+	}()
+	fn()
+	t.Logf("%s: no panic", name)
+}
+
+func spec(t *testing.T) *loads.Document {
+	doc, err := loads.Analyzed(SwaggerJSON, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return doc
+}
+
+// P1: generated API, Init then HandlerFor, no Serve.
+func TestHandlerForWithoutServe(t *testing.T) {
+	api := operations.NewGreeterAPI(spec(t))
+	api.Init()
+	h, ok := api.HandlerFor("GET", "/all")
+	t.Logf("HandlerFor ok=%v", ok)
+	catch(t, "HandlerFor handler", func() {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/all", nil))
+		t.Logf("status=%d", rec.Code)
+	})
+}
+
+// P2: generated API, AddMiddlewareFor before Serve, then a handler assigned later.
+func TestAddMiddlewareForFreezes(t *testing.T) {
+	api := operations.NewGreeterAPI(spec(t))
+	api.AddMiddlewareFor("GET", "/all", func(next http.Handler) http.Handler { return next })
+	api.GetAllHandler = operations.GetAllHandlerFunc(func(operations.GetAllParams, any) middleware.Responder {
+		return middleware.ResponderFunc(func(rw http.ResponseWriter, _ runtime.Producer) { rw.WriteHeader(299) })
+	})
+	api.APIKeyAuth = func(string) (any, error) { return "k", nil }
+	api.PasswordAuth = func(string, string) (any, error) { return "u", nil }
+	api.TokenAuth = func(string, []string) (any, error) { return "t", nil }
+	srv := api.Serve(nil)
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodGet, "/all", nil)
+	req.Header.Set("Authorization", "Bearer t")
+	srv.ServeHTTP(rec, req)
+	t.Logf("status=%d (299 means the later handler ran)", rec.Code)
+}
+
+// P3: untyped NewContext, RouteInfo before RoutesHandler.
+func TestNewContextRouteInfo(t *testing.T) {
+	ctx := middleware.NewContext(spec(t), untyped.NewAPI(spec(t)), nil)
+	catch(t, "RouteInfo", func() {
+		_, _, ok := ctx.RouteInfo(httptest.NewRequest(http.MethodGet, "/all", nil))
+		t.Logf("RouteInfo ok=%v", ok)
+	})
+	catch(t, "AllowedMethods", func() {
+		t.Logf("AllowedMethods=%v", ctx.AllowedMethods(httptest.NewRequest(http.MethodPost, "/all", nil)))
+	})
+}

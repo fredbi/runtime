@@ -443,6 +443,8 @@ cannot without breaking the existing Consumer/Producer contract.
   ✅ **`refactor(mediatype): extract findByCanonical from Lookup`** — collapsed the duplicated alias-bridge walk; structural model now obvious from the call site.
   ♥️ **Audit remaining `//nolint` directives** [🛠️] [S] — `client/request.go::buildHTTP` previously carried two; the buildHTTP refactor dropped them. Sweep for any new ones introduced by the recent work.
 
+  ♥️ **Annotate `staticcheck` SA1019 hits on legacy cached-context reads** [😇] [XS] — the `Deprecated:` markers added on `runtime.ClientOperation.Context` and `client.Runtime.Context` (commit `1102054`) cause `staticcheck` SA1019 to fire on 7 intentional internal reads: `client/opentelemetry.go` × 4 (legacy `Submit` path + `submitWrapped` bridge), `client/mock_test.go` × 2, `client/opentelemetry_test.go` × 1. All are deliberate uses of the v0.x bridge; add per-line `//nolint:staticcheck // <reason>` explaining the legacy-bridge intent. Becomes moot when the cached fields are removed in v2 (see "Cached-context removal").
+
   > Only a few are currently fixable (mnd IIRC). Most issues come from "revive" and will need deprecated methods to be renamed with
   > proper initialisms.
   >
