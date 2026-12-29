@@ -230,6 +230,34 @@ cached context at the same time the runtime drops the fields.
 
 > Beyond mere linting concerns, this is a genuine smell that we want to remove.
 
+##### Strict by default, leniency as options [📝⚠️] [M]
+
+**Decision (2026-12-29):** `v2` reverses the current approach. The default follows the RFC strictly, and each tolerance is an
+option the caller turns on. We hold the same line in most of our new libs (e.g. go-yaml).
+
+Today it is mixed: some tolerances are on by default, and one of them has no switch at all. `v0.x`/`v1.x` keeps its current
+defaults, because tightening them breaks existing clients.
+
+Trigger: `Set.BestMatch` precedence work (#600, #602). By default, an `Accept` entry with parameters matches an offer that lacks
+them. A strict default answers 406 to `Accept: application/json;charset=utf-8` when `produces` lists plain `application/json`.
+
+Media-type matching (`server-middleware/mediatype`, `negotiate`):
+
+  * 📝 **`Accept` parameters the offer lacks**: match today, no match in `v2` unless opted in. `WithIgnoreParameters(true)` covers
+    this but goes further: it also accepts parameters that disagree (`version=2` vs `version=1`). Decide whether `v2` needs a
+    narrower option for the "offer lacks them" case only.
+  * ✅ **RFC 6839 suffix matching**: already strict by default, opt-in with `AllowSuffix` / `WithMatchSuffix`. Use it as the model.
+  * 🔍 **Alias bridge** (RFC 9512 YAML names): always on, no switch. Candidate for an option.
+  * 🔍 **Malformed input**: `ParseAccept` skips malformed entries silently, and `Parse` reads an invalid `q` as 1. Candidates for
+    an error by default.
+  * 🔍 **Inbound `Content-Type` parameters** (`MatchFirst`): `consumes: [application/json]` accepts `application/json;charset=utf-8`.
+    Same matching rule as `Accept`, but a strict default would answer 415 to very common requests. Settle this one separately.
+
+Other areas:
+
+  * 🔍 Inventory the remaining tolerances in the runtime (client, binder, codecs) and apply the same rule.
+  * 📝 [📚] Migration guide: list each changed default with the option that restores the `v1.x` behavior.
+
 #### Coordination with go-swagger [?]
 
 The middleware refactor, the cached-context removal, and the
