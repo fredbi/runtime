@@ -30,7 +30,10 @@ const (
 
 var textUnmarshalType = reflect.TypeFor[encoding.TextUnmarshaler]()
 
-func newUntypedParamBinder(param spec.Parameter, spec *spec.Swagger, formats strfmt.Registry) *untypedParamBinder {
+// newUntypedParamBinder creates the binder for one parameter. The options apply to the validator of a body.
+func newUntypedParamBinder(
+	param spec.Parameter, spec *spec.Swagger, formats strfmt.Registry, opts ...validate.Option,
+) *untypedParamBinder {
 	binder := new(untypedParamBinder)
 	binder.Name = param.Name
 	binder.parameter = &param
@@ -38,7 +41,7 @@ func newUntypedParamBinder(param spec.Parameter, spec *spec.Swagger, formats str
 	if param.In != "body" {
 		binder.validator = validate.NewParamValidator(&param, formats)
 	} else {
-		binder.validator = validate.NewSchemaValidator(param.Schema, spec, param.Name, formats)
+		binder.validator = validate.NewSchemaValidator(param.Schema, spec, param.Name, formats, opts...)
 	}
 
 	return binder

@@ -26,8 +26,8 @@ github.com/go-openapi/jsonpointer v1.0.6 h1:psq1RPi7GUoToJkO+92LJhSKPDg44dLeoIvy
 github.com/go-openapi/jsonpointer v1.0.6/go.mod h1:SivQgDm+pN3uDCvVXQQil0IfApWrRXBZRBQJZaexDTc=
 github.com/go-openapi/jsonreference v1.0.5 h1:r190BnYvBkHLoBXLZYe/co6QWw3N/epRhX5k61kW7ik=
 github.com/go-openapi/jsonreference v1.0.5/go.mod h1:GCGu7KK7a0fchdTZxCQh+6AwUNwKzV2AHNsPhRCM7Cg=
-github.com/go-openapi/loads v0.27.3 h1:M81XmNtZsFOKKrYscWq3nHBzdVDfsiwZhjvMKcRx1mI=
-github.com/go-openapi/loads v0.27.3/go.mod h1:I/9BTdzv7Gg0b77NGi5tlKbZkXQGT6eHHfGDOh2whJE=
+github.com/go-openapi/loads v0.28.0 h1:NPWwhI/D52P8euGJ3o8vUONGopIvNfkZSjUkb8BePzU=
+github.com/go-openapi/loads v0.28.0/go.mod h1:I/9BTdzv7Gg0b77NGi5tlKbZkXQGT6eHHfGDOh2whJE=
 github.com/go-openapi/spec v1.0.7 h1:5B4ChRzx+F9WFeA27UUuPgIfKM+O6Ngxz5LJhDlwyAI=
 github.com/go-openapi/spec v1.0.7/go.mod h1:xnMSvnLW5dBDxvKpT1O+2Cna7nbMwQb+DKqb+EluNNA=
 github.com/go-openapi/strfmt v0.30.0 h1:XyHSutaG4WgvC3wflUaUunSEriw/pKmvzGCgmZV+pow=
@@ -54,8 +54,8 @@ github.com/go-openapi/testify/enable/go-yaml/v2 v2.9.1 h1:mnFMfbBsH/jtRv9KT8o2rx
 github.com/go-openapi/testify/enable/go-yaml/v2 v2.9.1/go.mod h1:AWdZMeu6UdWYB/miZJboGQFpHTX1tJpngcxLY15ccTI=
 github.com/go-openapi/testify/v2 v2.9.2 h1:CWaZ6IHopJv1Qw/BfwBYUEa1KvCwO0JZrEWai2GlGM0=
 github.com/go-openapi/testify/v2 v2.9.2/go.mod h1:4gUN8jC+RqOE2qjW/vDmfyTvl5BCht4qL7oca0odrak=
-github.com/go-openapi/validate v1.3.0 h1:1D6J1+i81mVj6/NUrnPMSm2fWnCHtCUZI+dRKKqLkLM=
-github.com/go-openapi/validate v1.3.0/go.mod h1:5e9BK0I/dhTb/x4RLYzZ8qpWXb6gkVJDU2v7EmuN1tY=
+github.com/go-openapi/validate v1.4.1 h1:EAPz8h9RTa5yW98AfJLYe527fdQNrPMzPJfOwA8q9Ao=
+github.com/go-openapi/validate v1.4.1/go.mod h1:UHzaV+go6mfZr1iUAsLO9JtnBV8AqhvjFOPYZWTJGEQ=
 github.com/go-viper/mapstructure/v2 v2.6.0 h1:UMNJPL8AWYJALWOsrdHf90VZIHi0WB1ICFrIlbUrtWs=
 github.com/go-viper/mapstructure/v2 v2.6.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
 github.com/google/brotli/go/cbrotli v0.0.0-20230829110029-ed738e842d2f h1:jopqB+UTSdJGEJT8tEqYyE29zN91fi2827oLET8tl7k=

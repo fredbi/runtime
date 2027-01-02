@@ -10,7 +10,7 @@ require (
 	github.com/CAFxX/httpcompression v0.0.9
 	github.com/go-openapi/analysis v1.2.1
 	github.com/go-openapi/errors v0.23.0
-	github.com/go-openapi/loads v0.27.3
+	github.com/go-openapi/loads v0.28.0
 	github.com/go-openapi/runtime v0.36.0
 	github.com/go-openapi/runtime/server-middleware v0.36.0
 	github.com/go-openapi/strfmt v0.30.0
@@ -39,7 +39,7 @@ require (
 	github.com/go-openapi/swag/stringutils v0.33.0 // indirect
 	github.com/go-openapi/swag/typeutils v0.33.0 // indirect
 	github.com/go-openapi/swag/yamlutils v0.33.0 // indirect
-	github.com/go-openapi/validate v1.3.0 // indirect
+	github.com/go-openapi/validate v1.4.1 // indirect
 	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect

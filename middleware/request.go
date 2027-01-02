@@ -12,6 +12,7 @@ import (
 	"github.com/go-openapi/runtime/logger"
 	"github.com/go-openapi/spec"
 	"github.com/go-openapi/strfmt"
+	"github.com/go-openapi/validate"
 )
 
 // UntypedRequestBinder binds and validates the data from a [http] request.
@@ -24,10 +25,20 @@ type UntypedRequestBinder struct {
 }
 
 // NewUntypedRequestBinder creates a new binder for reading a request.
+//
+// If the schema of a body has a relative $ref to another file, this file is resolved from the current directory,
+// with the default loader of [github.com/go-openapi/spec].
+// [DefaultRouter] uses the location and the loader of the spec instead.
 func NewUntypedRequestBinder(parameters map[string]spec.Parameter, spec *spec.Swagger, formats strfmt.Registry) *UntypedRequestBinder {
+	return newUntypedRequestBinder(parameters, spec, formats)
+}
+
+func newUntypedRequestBinder(
+	parameters map[string]spec.Parameter, spec *spec.Swagger, formats strfmt.Registry, opts ...validate.Option,
+) *UntypedRequestBinder {
 	binders := make(map[string]*untypedParamBinder)
 	for fieldName, param := range parameters {
-		binders[fieldName] = newUntypedParamBinder(param, spec, formats)
+		binders[fieldName] = newUntypedParamBinder(param, spec, formats, opts...)
 	}
 	return &UntypedRequestBinder{
 		Parameters:   parameters,
