@@ -123,11 +123,12 @@ func TestRuntimeTLSOptions(t *testing.T) {
 			require.NotNil(t, cfg)
 			require.NotNil(t, cfg.RootCAs)
 
+			currentYear := time.Now().Year()
 			// verify that the CA cert is indeed valid against the configured pool.
 			// NOTE: fixtures may be expired certs, but may validate with a fixed date in the past.
 			chains, err := fixtures.RSA.LoadedCA.Verify(x509.VerifyOptions{
 				Roots:       cfg.RootCAs,
-				CurrentTime: time.Date(2027, 1, 1, 1, 1, 1, 1, time.UTC),
+				CurrentTime: time.Date(currentYear+1, 1, 1, 1, 1, 1, 1, time.UTC),
 			})
 			require.NoError(t, err)
 			require.NotEmpty(t, chains)
