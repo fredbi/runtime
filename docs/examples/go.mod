@@ -11,8 +11,8 @@ require (
 	github.com/go-openapi/analysis v1.2.1
 	github.com/go-openapi/errors v0.23.0
 	github.com/go-openapi/loads v0.28.0
-	github.com/go-openapi/runtime v0.36.0
-	github.com/go-openapi/runtime/server-middleware v0.36.0
+	github.com/go-openapi/runtime v0.36.1
+	github.com/go-openapi/runtime/server-middleware v0.36.1
 	github.com/go-openapi/strfmt v0.30.0
 	github.com/go-openapi/testify/v2 v2.9.2
 	github.com/justinas/alice v1.2.0
